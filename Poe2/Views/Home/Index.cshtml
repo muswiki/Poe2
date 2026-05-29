@@ -1,0 +1,40 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+}
+
+<div class="home-page text-center">
+    <h1 class="display-4">Welcome to SecureBot</h1>
+    <p>Your lecturer claims management system</p>
+
+    <!-- Profile Info -->
+    <div class="profile-card">
+        <h3>Profile Information</h3>
+        <p><strong>Name:</strong> Muswiki</p>
+        <p><strong>Role:</strong> Coordinator / Manager</p>
+        <p><strong>Institution:</strong> Rosebank College</p>
+        <p><strong>Status:</strong> Active User</p>
+    </div>
+
+    <!-- Quick Navigation -->
+    <div class="nav-options">
+        <h3>Quick Access</h3>
+        <ul style="list-style:none; padding:0;">
+            <li><a class="btn btn-primary" href="/Claims/Dashboard">Go to Dashboard</a></li>
+            <li><a class="btn btn-secondary" href="/Claims/Submit">Submit a Claim</a></li>
+            <li><a class="btn btn-info" href="/Claims/Status">Check Claim Status</a></li>
+            <li><a class="btn btn-dark" href="/Home/Privacy">Privacy Policy</a></li>
+        </ul>
+    </div>
+
+    <!-- System Overview -->
+    <div class="system-overview">
+        <h3>System Overview</h3>
+        <p>This platform allows you to:</p>
+        <ul style="text-align:left; display:inline-block;">
+            <li>Submit new lecturer claims</li>
+            <li>Approve, reject, or delete claims</li>
+            <li>Filter and search claims by lecturer or status</li>
+            <li>Track claim history and status updates</li>
+        </ul>
+    </div>
+</div>

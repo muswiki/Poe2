@@ -1,0 +1,65 @@
+﻿@using POE2.Models
+@model List<Claim>
+
+@{
+    ViewData["Title"] = "Claim Status";
+}
+
+<div class="frame-greenblue">
+    <h2>Claim Status</h2>
+
+    @if (Model != null && Model.Count > 0)
+    {
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Lecturer</th>
+                    <th>Hours Worked</th>
+                    <th>Hourly Rate</th>
+                    <th>Notes</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var claim in Model)
+                {
+                    <tr>
+                        <td>@claim.LecturerName</td>
+                        <td>@claim.HoursWorked</td>
+                        <td>@claim.HourlyRate</td>
+                        <td>@claim.Notes</td>
+                        <td>@claim.Status</td>
+                        <td>
+                            <form asp-action="Approve" method="post" style="display:inline">
+                                <input type="hidden" name="id" value="@claim.Id" />
+                                <button type="submit">Approve</button>
+                            </form>
+                            <form asp-action="Reject" method="post" style="display:inline">
+                                <input type="hidden" name="id" value="@claim.Id" />
+                                <button type="submit">Reject</button>
+                            </form>
+                            <form asp-action="Delete" method="post" style="display:inline">
+                                <input type="hidden" name="id" value="@claim.Id" />
+                                <button type="submit">Delete</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+    else
+    {
+        <p>No claims have been submitted yet.</p>
+
+
+        <div class="dashboard-page">
+            <h2>Claim Status</h2>
+            <p>Here you can track the progress of your submitted claims.</p>
+            <p>Statuses include: Pending, Approved, Rejected.</p>
+        </div>
+
+
+    }
+</div>

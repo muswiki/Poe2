@@ -1,0 +1,65 @@
+﻿@model List<POE2.Models.Claim>
+
+
+<div class="frame-orange">
+    <h2>Coordinator/Manager Dashboard</h2>
+
+    <!-- Search -->
+    <form asp-action="Search" method="get">
+        <input type="text" name="name" placeholder="Search by Lecturer" />
+        <button type="submit" class="btn-approve">Search</button>
+    </form>
+
+    <!-- Filter -->
+    <form asp-action="Filter" method="get">
+        <select name="status">
+            <option value="Approved">Approved</option>
+            <option value="Rejected">Rejected</option>
+            <option value="Pending">Pending</option>
+        </select>
+        <button type="submit" class="btn-approve">Filter</button>
+    </form>
+
+    <!-- Claims Table -->
+    <table class="table-custom">
+        <tr>
+            <th>Name</th>
+            <th>Hours</th>
+            <th>Rate</th>
+            <th>Notes</th>
+            <th>File</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+        @foreach (var claim in Model)
+        {
+            <tr>
+                <td>@claim.LecturerName</td>
+                <td>@claim.HoursWorked</td>
+                <td>@claim.HourlyRate</td>
+                <td>@claim.Notes</td>
+                <td>
+                    @if (!string.IsNullOrEmpty(claim.Filepath))
+                    {
+                        <a href="@claim.Filepath">View File</a>
+                    }
+                </td>
+                <td>@claim.Status</td>
+                <td>
+                    <form asp-action="Approve" method="post">
+                        <input type="hidden" name="id" value="@claim.Id" />
+                        <button type="submit" class="btn-approve">Approve</button>
+                    </form>
+                    <form asp-action="Reject" method="post">
+                        <input type="hidden" name="id" value="@claim.Id" />
+                        <button type="submit" class="btn-reject">Reject</button>
+                    </form>
+                    <form asp-action="Delete" method="post">
+                        <input type="hidden" name="id" value="@claim.Id" />
+                        <button type="submit" class="btn-reject">Delete</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </table>
+</div>

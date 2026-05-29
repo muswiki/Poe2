@@ -1,0 +1,24 @@
+/* Base background for all pages */
+body {
+    background-color: #d8b0ff; /* light purple */
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+/* Important pages (Dashboard, Status) */
+.dashboard-page {
+    background-color: #6a0dad; /* dark purple */
+    color: white;
+}
+
+/* Medium importance (Privacy, Submit) */
+.medium-page {
+    background-color: #9b59b6; /* medium purple */
+    color: white;
+}
+
+/* Least important (Home/Index) */
+.home-page {
+    background-color: #e6ccff; /* very light purple */
+}
